@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Nithin Reddy K — Sr. AI/ML Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#04060d;
+  --bg2:#080c18;
+  --bg3:#0d1224;
+  --cyan:#00e5ff;
+  --cyan2:#00b8d9;
+  --amber:#ffa726;
+  --white:#f0f4ff;
+  --gray:#8892a4;
+  --border:#1a2240;
+  --card:#0b1020;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Outfit',sans-serif;
+  overflow-x:hidden;
+}
+
+/* NOISE OVERLAY */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.4;
+}
+
+/* GRID BG */
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:60px 60px;
+  opacity:.25;pointer-events:none;z-index:0;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:1.2rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(4,6,13,.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'Syne',sans-serif;
+  font-size:1.1rem;font-weight:800;
+  letter-spacing:.05em;
+  color:var(--white);
+}
+.nav-logo span{color:var(--cyan);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{
+  color:var(--gray);font-size:.85rem;font-weight:500;
+  text-decoration:none;letter-spacing:.08em;text-transform:uppercase;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--cyan);}
+.nav-cta{
+  background:transparent;border:1px solid var(--cyan);
+  color:var(--cyan);padding:.5rem 1.2rem;border-radius:4px;
+  font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;cursor:pointer;
+  text-decoration:none;transition:all .2s;
+}
+.nav-cta:hover{background:var(--cyan);color:var(--bg);}
+
+/* HERO */
+#hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:8rem 2rem 4rem;
+  position:relative;z-index:1;
+}
+.hero-inner{max-width:1100px;margin:0 auto;width:100%;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(0,229,255,.06);border:1px solid rgba(0,229,255,.25);
+  padding:.35rem 1rem;border-radius:2px;
+  font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:1.5rem;
+  animation:fadeUp .6s ease both;
+}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+.hero-name{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(3rem,8vw,6.5rem);
+  font-weight:800;line-height:.95;
+  letter-spacing:-.03em;
+  animation:fadeUp .7s .1s ease both;
+}
+.hero-name .line2{
+  display:block;
+  background:linear-gradient(120deg,var(--cyan),var(--cyan2),var(--amber));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-title{
+  font-size:clamp(1rem,2.5vw,1.35rem);
+  color:var(--gray);font-weight:400;
+  margin:1.5rem 0 2rem;
+  animation:fadeUp .7s .2s ease both;
+}
+.hero-title strong{color:var(--white);font-weight:600;}
+.hero-btns{
+  display:flex;gap:1rem;flex-wrap:wrap;
+  animation:fadeUp .7s .3s ease both;
+}
+.btn-primary{
+  background:var(--cyan);color:var(--bg);
+  padding:.75rem 2rem;border-radius:4px;
+  font-family:'Outfit',sans-serif;font-size:.9rem;font-weight:700;
+  text-decoration:none;letter-spacing:.04em;
+  transition:all .2s;border:none;cursor:pointer;
+}
+.btn-primary:hover{background:#33ecff;transform:translateY(-2px);}
+.btn-outline{
+  background:transparent;color:var(--white);
+  border:1px solid var(--border);
+  padding:.75rem 2rem;border-radius:4px;
+  font-family:'Outfit',sans-serif;font-size:.9rem;font-weight:600;
+  text-decoration:none;letter-spacing:.04em;
+  transition:all .2s;
+}
+.btn-outline:hover{border-color:var(--white);}
+
+.hero-stats{
+  display:flex;gap:3rem;margin-top:4rem;
+  animation:fadeUp .7s .4s ease both;
+}
+.stat-num{
+  font-family:'Syne',sans-serif;
+  font-size:2.5rem;font-weight:800;color:var(--cyan);
+  line-height:1;
+}
+.stat-label{font-size:.8rem;color:var(--gray);margin-top:.3rem;letter-spacing:.06em;text-transform:uppercase;}
+
+/* GLOW ORBS */
+.orb{
+  position:absolute;border-radius:50%;
+  filter:blur(100px);pointer-events:none;z-index:0;
+}
+.orb1{width:500px;height:500px;background:rgba(0,229,255,.04);top:-100px;right:-100px;}
+.orb2{width:400px;height:400px;background:rgba(255,167,38,.03);bottom:0;left:-100px;}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* SECTIONS */
+section{position:relative;z-index:1;padding:6rem 2rem;}
+.container{max-width:1100px;margin:0 auto;width:100%;}
+.section-tag{
+  font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem;
+}
+.section-tag::before{content:'';width:24px;height:1px;background:var(--cyan);}
+.section-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2rem,4vw,3rem);
+  font-weight:800;line-height:1.1;margin-bottom:1rem;
+}
+.section-line{width:40px;height:2px;background:var(--cyan);margin-bottom:3rem;}
+
+/* ABOUT */
+#about{background:var(--bg2);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.about-text p{color:var(--gray);line-height:1.8;font-size:1rem;margin-bottom:1rem;}
+.about-text p strong{color:var(--white);}
+.about-highlights{display:flex;flex-direction:column;gap:.75rem;}
+.highlight-item{
+  display:flex;align-items:flex-start;gap:.75rem;
+  background:var(--card);border:1px solid var(--border);
+  padding:1rem 1.2rem;border-radius:6px;
+  transition:border-color .2s;
+}
+.highlight-item:hover{border-color:rgba(0,229,255,.3);}
+.hi-icon{font-size:1.2rem;flex-shrink:0;margin-top:.1rem;}
+.hi-text{font-size:.88rem;color:var(--gray);line-height:1.5;}
+.hi-text strong{color:var(--white);display:block;font-size:.9rem;margin-bottom:.2rem;}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;}
+.skill-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:8px;padding:1.25rem 1.5rem;
+  transition:all .25s;cursor:default;
+}
+.skill-card:hover{border-color:rgba(0,229,255,.35);transform:translateY(-3px);}
+.skill-card-label{
+  font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:.75rem;
+}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.4rem;}
+.stag{
+  background:rgba(255,255,255,.04);border:1px solid var(--border);
+  border-radius:3px;padding:.25rem .6rem;
+  font-size:.78rem;color:var(--gray);
+  transition:all .2s;
+}
+.skill-card:hover .stag{color:var(--white);border-color:rgba(255,255,255,.15);}
+
+/* EXPERIENCE */
+#experience{background:var(--bg2);}
+.exp-timeline{display:flex;flex-direction:column;gap:2rem;}
+.exp-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:2rem;
+  position:relative;overflow:hidden;
+  transition:border-color .25s;
+}
+.exp-card::before{
+  content:'';
+  position:absolute;left:0;top:0;bottom:0;
+  width:3px;background:var(--border);
+  transition:background .25s;
+}
+.exp-card:hover{border-color:rgba(0,229,255,.3);}
+.exp-card:hover::before{background:var(--cyan);}
+.exp-header{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem;}
+.exp-company{
+  font-family:'Syne',sans-serif;
+  font-size:1.2rem;font-weight:800;color:var(--white);
+}
+.exp-role{color:var(--cyan);font-size:.9rem;font-weight:600;margin-top:.2rem;}
+.exp-location{font-size:.8rem;color:var(--gray);margin-top:.2rem;}
+.exp-period{
+  background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.2);
+  padding:.3rem .8rem;border-radius:3px;
+  font-size:.75rem;font-weight:600;letter-spacing:.06em;
+  color:var(--cyan);white-space:nowrap;
+  height:fit-content;
+}
+.exp-desc{font-size:.88rem;color:var(--gray);line-height:1.7;margin-bottom:1.25rem;}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.25rem;}
+.exp-bullets li{
+  font-size:.85rem;color:var(--gray);line-height:1.6;
+  padding-left:1.2rem;position:relative;
+}
+.exp-bullets li::before{
+  content:'▸';color:var(--cyan);
+  position:absolute;left:0;font-size:.7rem;top:.15rem;
+}
+.exp-env{display:flex;flex-wrap:wrap;gap:.4rem;}
+.env-tag{
+  background:rgba(0,229,255,.05);border:1px solid rgba(0,229,255,.15);
+  border-radius:3px;padding:.2rem .55rem;
+  font-size:.72rem;color:rgba(0,229,255,.8);
+}
+
+/* CONTACT */
+.contact-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:3rem;
+  text-align:center;position:relative;overflow:hidden;
+}
+.contact-card::before{
+  content:'';position:absolute;
+  top:-80px;left:50%;transform:translateX(-50%);
+  width:300px;height:300px;border-radius:50%;
+  background:rgba(0,229,255,.04);filter:blur(60px);
+}
+.contact-card h3{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;
+  margin-bottom:1rem;
+}
+.contact-card p{color:var(--gray);margin-bottom:2rem;font-size:.95rem;}
+.contact-links{display:flex;justify-content:center;flex-wrap:wrap;gap:1rem;}
+.contact-link{
+  display:flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.04);border:1px solid var(--border);
+  padding:.7rem 1.4rem;border-radius:6px;
+  color:var(--gray);font-size:.85rem;text-decoration:none;
+  transition:all .2s;
+}
+.contact-link:hover{border-color:var(--cyan);color:var(--cyan);}
+.contact-link svg{width:16px;height:16px;flex-shrink:0;}
+
+/* FOOTER */
+footer{
+  position:relative;z-index:1;
+  border-top:1px solid var(--border);
+  padding:1.5rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+}
+.footer-copy{font-size:.78rem;color:var(--gray);}
+.footer-tech{font-size:.75rem;color:rgba(255,255,255,.2);}
+
+/* SCROLL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(24px);transition:all .6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:1rem;}
+  .nav-links{display:none;}
+  .about-grid{grid-template-columns:1fr;}
+  .hero-stats{gap:1.5rem;}
+  .stat-num{font-size:2rem;}
+  section{padding:4rem 1.25rem;}
+  .exp-card{padding:1.25rem;}
+  .contact-card{padding:2rem 1.25rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">NR<span>.</span>K</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:nithinreddy.aiml@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span></span> Available for Contract · C2C · Remote
+    </div>
+    <h1 class="hero-name">
+      Nithin Reddy K<br>
+      <span class="line2">AI/ML Engineer</span>
+    </h1>
+    <p class="hero-title">
+      <strong>Sr. AI/ML Engineer & Data Scientist</strong> — Building intelligent systems with<br>
+      LLMs, Deep Learning, MLOps & Cloud AI at enterprise scale.
+    </p>
+    <div class="hero-btns">
+      <a href="#experience" class="btn-primary">View Experience</a>
+      <a href="mailto:nithinreddy.aiml@gmail.com" class="btn-outline">Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">9+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">4</div>
+        <div class="stat-label">Enterprise Companies</div>
+      </div>
+      <div>
+        <div class="stat-num">$10M+</div>
+        <div class="stat-label">Annual Impact</div>
+      </div>
+      <div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">Cloud Platforms</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-tag">About Me</div>
+    <h2 class="section-title">Building AI That Moves<br>the Needle</h2>
+    <div class="section-line"></div>
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p>I'm a <strong>Senior AI/ML Engineer and Data Scientist</strong> with 9+ years of experience designing and deploying machine learning, deep learning, and scalable AI systems across healthcare, finance, retail, and tech domains.</p>
+        <p>From architecting <strong>real-time fraud detection systems</strong> that saved $10M+ annually at Citizens Bank, to building <strong>RAG-based healthcare knowledge systems</strong> at CVS Health — I specialize in turning complex ML challenges into production-grade solutions.</p>
+        <p>I thrive at the intersection of <strong>NLP, LLMs, MLOps, and cloud infrastructure</strong>, with deep expertise in the full ML lifecycle from data ingestion through production monitoring and retraining.</p>
+        <p>Open to <strong>C2C / Contract / Remote</strong> opportunities in AI/ML, Data Science, MLOps, and Generative AI engineering.</p>
+      </div>
+      <div class="about-highlights">
+        <div class="highlight-item">
+          <div class="hi-icon">🧠</div>
+          <div class="hi-text">
+            <strong>LLMs & NLP Expert</strong>
+            BERT, GPT, Hugging Face Transformers, RAG pipelines, fine-tuning with LoRA/PEFT, semantic search at scale.
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="hi-icon">⚙️</div>
+          <div class="hi-text">
+            <strong>MLOps & Infrastructure</strong>
+            MLflow, Kubeflow, Airflow, Docker, Kubernetes — CI/CD pipelines for model training, deployment, and drift monitoring.
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="hi-icon">☁️</div>
+          <div class="hi-text">
+            <strong>Multi-Cloud AI Deployment</strong>
+            AWS SageMaker, Azure Machine Learning, GCP Vertex AI — production-grade ML infrastructure and scalable inference.
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="hi-icon">📊</div>
+          <div class="hi-text">
+            <strong>Responsible AI & Governance</strong>
+            SHAP, LIME, explainability dashboards, HIPAA & GDPR compliance, fairness and bias detection in regulated environments.
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="hi-icon">🔥</div>
+          <div class="hi-text">
+            <strong>Big Data & Distributed Systems</strong>
+            Apache Spark, PySpark, Databricks, Kafka — processing massive datasets for ML and GenAI workflows.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-tag">Technical Skills</div>
+    <h2 class="section-title">Full-Stack AI/ML<br>Expertise</h2>
+    <div class="section-line"></div>
+    <div class="skills-grid reveal">
+      <div class="skill-card">
+        <div class="skill-card-label">Programming & Core</div>
+        <div class="skill-tags">
+          <span class="stag">Python</span><span class="stag">SQL</span><span class="stag">NumPy</span>
+          <span class="stag">Pandas</span><span class="stag">SciPy</span><span class="stag">OOP</span>
+          <span class="stag">Data Structures</span><span class="stag">Algorithms</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-label">Machine Learning</div>
+        <div class="skill-tags">
+          <span class="stag">Scikit-learn</span><span class="stag">XGBoost</span>
+          <span class="stag">LightGBM</span><span class="stag">Statsmodels</span>
+          <span class="stag">Feature Engineering</span><span class="stag">A/B Testing</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-label">Deep Learning</div>
+        <div class="skill-tags">
+          <span class="stag">PyTorch</span><span class="stag">TensorFlow</span><span class="stag">Keras</span>
+          <span class="stag">CNNs</span><span class="stag">RNNs</span><span class="stag">LSTMs</span>
+          <span class="stag">Transformers</span><span class="stag">Transfer Learning</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-label">NLP & LLMs</div>
+        <div class="skill-tags">
+          <span class="stag">BERT</span><span class="stag">GPT</span>
+          <span class="stag">Hugging Face</span><span class="stag">RAG</span>
+          <span class="stag">Fine-tuning</span><span class="stag">LoRA</span><span class="stag">PEFT</span>
+          <span class="stag">Prompt Engineering</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-label">Vector Search & AI Retrieval</div>
+        <div class="skill-tags">
+          <span class="stag">FAISS</span><span class="stag">Pinecone</span>
+          <span class="stag">Vector Databases</span><span class="stag">Semantic Search</span>
+          <span class="stag">Embedding Models</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-label">Computer Vision</div>
+        <div class="skill-tags">
+          <span class="stag">OpenCV</span><span class="stag">YOLO</span><span class="stag">ResNet</span>
+          <span class="stag">Object Detection</span><span class="stag">OCR</span>
+          <span class="stag">Image Classification</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-label">Cloud & ML Platforms</div>
+        <div class="skill-tags">
+          <span class="stag">AWS SageMaker</span><span class="stag">Azure ML</span>
+          <span class="stag">GCP Vertex AI</span><span class="stag">S3</span>
+          <span class="stag">EC2</span><span class="stag">Lambda</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-label">MLOps & Deployment</div>
+        <div class="skill-tags">
+          <span class="stag">MLflow</span><span class="stag">Kubeflow</span><span class="stag">Airflow</span>
+          <span class="stag">Docker</span><span class="stag">Kubernetes</span>
+          <span class="stag">CI/CD</span><span class="stag">Model Monitoring</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-label">Model Serving & APIs</div>
+        <div class="skill-tags">
+          <span class="stag">FastAPI</span><span class="stag">Flask</span><span class="stag">REST APIs</span>
+          <span class="stag">vLLM</span><span class="stag">Triton Inference Server</span>
+          <span class="stag">Redis</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-label">Big Data & Distributed</div>
+        <div class="skill-tags">
+          <span class="stag">Apache Spark</span><span class="stag">PySpark</span>
+          <span class="stag">Databricks</span><span class="stag">Kafka</span><span class="stag">Hadoop</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-label">Data Engineering</div>
+        <div class="skill-tags">
+          <span class="stag">Snowflake</span><span class="stag">Informatica IDMC</span>
+          <span class="stag">ETL Pipelines</span><span class="stag">Data Lakes</span>
+          <span class="stag">PostgreSQL</span><span class="stag">MongoDB</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-label">Responsible AI & Viz</div>
+        <div class="skill-tags">
+          <span class="stag">SHAP</span><span class="stag">LIME</span><span class="stag">XAI</span>
+          <span class="stag">HIPAA</span><span class="stag">GDPR</span>
+          <span class="stag">Power BI</span><span class="stag">Tableau</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-tag">Experience</div>
+    <h2 class="section-title">Where I've Delivered<br>Real AI Impact</h2>
+    <div class="section-line"></div>
+    <div class="exp-timeline">
+
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">Citizens Bank</div>
+            <div class="exp-role">Sr. AI/ML Engineer</div>
+            <div class="exp-location">Johnston, RI</div>
+          </div>
+          <div class="exp-period">Jul 2024 – Present</div>
+        </div>
+        <div class="exp-desc">Designed enterprise NLP systems to automate classification of financial and compliance documents, improving risk identification efficiency and reducing manual review dependency.</div>
+        <ul class="exp-bullets">
+          <li>Deployed NLP pipelines using BERT and Hugging Face Transformers — improved text classification accuracy by <strong>23%</strong>, reduced manual review effort by <strong>35%</strong></li>
+          <li>Architected real-time fraud detection system with Apache Spark & Kafka — reduced false positives by <strong>30%</strong>, delivering <strong>$10M+ in annual savings</strong></li>
+          <li>Led end-to-end MLOps pipelines using MLflow, Docker, and Kubernetes for automated training, validation, and monitoring</li>
+          <li>Implemented computer vision / OCR solutions for document digitization — reduced manual verification workload by <strong>45%</strong></li>
+          <li>Built recommendation and personalization engines — increased customer engagement by <strong>18%</strong></li>
+          <li>Deployed models on AWS SageMaker and Azure ML for scalable, production-grade inference</li>
+          <li>Developed SHAP & LIME interpretability dashboards for regulatory transparency</li>
+          <li>Optimized PyTorch deep learning training workflows — reduced training time by <strong>40%</strong></li>
+        </ul>
+        <div class="exp-env">
+          <span class="env-tag">Python</span><span class="env-tag">PyTorch</span><span class="env-tag">Apache Spark</span>
+          <span class="env-tag">Kafka</span><span class="env-tag">AWS SageMaker</span><span class="env-tag">Azure ML</span>
+          <span class="env-tag">MLflow</span><span class="env-tag">Docker</span><span class="env-tag">Kubernetes</span>
+        </div>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">CVS Health</div>
+            <div class="exp-role">AI/ML Engineer</div>
+            <div class="exp-location">Woonsocket, RI</div>
+          </div>
+          <div class="exp-period">Sep 2022 – Jun 2024</div>
+        </div>
+        <div class="exp-desc">Developed healthcare predictive models for medication adherence risk detection across pharmacy benefit management and retail healthcare datasets. Integrated clinical, claims, and engagement data to generate patient-level risk scores.</div>
+        <ul class="exp-bullets">
+          <li>Built adherence prediction models using Scikit-learn, TensorFlow, XGBoost — incorporating LLM-derived features for at-risk member identification</li>
+          <li>Developed RAG-based systems using vLLM, Triton Inference Server with Redis caching for healthcare knowledge retrieval</li>
+          <li>Built enterprise ETL pipelines using Informatica IDMC, Snowflake, PL/SQL for ML and GenAI workflows</li>
+          <li>Implemented CI/CD pipelines using GitLab and Terraform for automated ML model deployment</li>
+          <li>Deployed ML services via FastAPI and Docker on AWS ECS for scalable API-based inference</li>
+          <li>Developed analytics dashboards using Power BI and QuickSight for clinical decision-making</li>
+        </ul>
+        <div class="exp-env">
+          <span class="env-tag">Snowflake</span><span class="env-tag">Informatica IDMC</span><span class="env-tag">TensorFlow</span>
+          <span class="env-tag">XGBoost</span><span class="env-tag">FastAPI</span><span class="env-tag">Docker</span>
+          <span class="env-tag">vLLM</span><span class="env-tag">Triton</span><span class="env-tag">Terraform</span>
+        </div>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">Broadridge Financial Solutions</div>
+            <div class="exp-role">Machine Learning Engineer</div>
+            <div class="exp-location">Lake Success, NY</div>
+          </div>
+          <div class="exp-period">May 2020 – Aug 2022</div>
+        </div>
+        <div class="exp-desc">Built NLP systems using BERT, SpaCy, and Snowflake to classify financial documents and extract compliance-critical entities with high accuracy.</div>
+        <ul class="exp-bullets">
+          <li>Built end-to-end NLP pipeline using BERT, SpaCy, Hugging Face Transformers for high-volume financial document classification</li>
+          <li>Fine-tuned transformer models using PEFT and LoRA for improved document classification accuracy</li>
+          <li>Implemented anomaly detection with Autoencoders and Isolation Forest for financial compliance</li>
+          <li>Used SHAP and LIME for audit-ready model explainability reports</li>
+          <li>Mentored junior engineers on transformers, fine-tuning, and ML governance</li>
+          <li>Built Power BI and QuickSight dashboards for compliance exception tracking</li>
+        </ul>
+        <div class="exp-env">
+          <span class="env-tag">BERT</span><span class="env-tag">SpaCy</span><span class="env-tag">Hugging Face</span>
+          <span class="env-tag">Snowflake</span><span class="env-tag">Informatica IDMC</span>
+          <span class="env-tag">Docker</span><span class="env-tag">MLflow</span><span class="env-tag">Power BI</span>
+        </div>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">Quotient Technology</div>
+            <div class="exp-role">Data Scientist</div>
+            <div class="exp-location">Mountain View, CA</div>
+          </div>
+          <div class="exp-period">Jan 2019 – Apr 2020</div>
+        </div>
+        <div class="exp-desc">Developed predictive lead scoring models for enterprise marketing systems to prioritize high-value customer acquisition opportunities.</div>
+        <ul class="exp-bullets">
+          <li>Built lead scoring models increasing sales conversion rates by <strong>20%</strong></li>
+          <li>Designed NLP-based sentiment analysis for brand perception monitoring</li>
+          <li>Leveraged XGBoost and LightGBM for gradient boosting predictive models</li>
+          <li>Exposed ML models as REST APIs for real-time prediction access</li>
+          <li>Delivered Tableau executive dashboards for KPI and campaign performance</li>
+        </ul>
+        <div class="exp-env">
+          <span class="env-tag">Python</span><span class="env-tag">Scikit-learn</span>
+          <span class="env-tag">XGBoost</span><span class="env-tag">LightGBM</span>
+          <span class="env-tag">SQL</span><span class="env-tag">Tableau</span><span class="env-tag">REST APIs</span>
+        </div>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">Accenture</div>
+            <div class="exp-role">Data Analyst</div>
+            <div class="exp-location">Noida, India</div>
+          </div>
+          <div class="exp-period">Jun 2015 – Aug 2018</div>
+        </div>
+        <div class="exp-desc">Developed enterprise dashboards and automated reporting workflows for KPI tracking and performance monitoring across business units.</div>
+        <ul class="exp-bullets">
+          <li>Automated SQL-based reporting reducing turnaround from days to minutes</li>
+          <li>Built time-series forecasting models for sales and demand prediction</li>
+          <li>Automated reporting workflows using Python and VBA — improved productivity by <strong>50%</strong></li>
+          <li>Developed Power BI and Tableau dashboards for real-time business visibility</li>
+        </ul>
+        <div class="exp-env">
+          <span class="env-tag">SQL</span><span class="env-tag">Python</span><span class="env-tag">VBA</span>
+          <span class="env-tag">Power BI</span><span class="env-tag">Tableau</span><span class="env-tag">ETL</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-tag">Contact</div>
+    <h2 class="section-title">Let's Build Something<br>Intelligent Together</h2>
+    <div class="section-line"></div>
+    <div class="contact-card reveal">
+      <h3>Open to Contract & C2C Opportunities</h3>
+      <p>Sr. AI/ML Engineer · Data Scientist · LLM Engineer · MLOps · Generative AI<br>Remote · Nationwide · Immediate availability</p>
+      <div class="contact-links">
+        <a href="mailto:nithinreddy.aiml@gmail.com" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+          nithinreddy.aiml@gmail.com
+        </a>
+        <a href="tel:7246248333" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.5 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.44 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          (724) 624-8333
+        </a>
+        <a href="https://www.linkedin.com/in/nithin-reddy-kambalapally-5350b81b9" target="_blank" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn Profile
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">© 2025 Nithin Reddy K — Sr. AI/ML Engineer</div>
+  <div class="footer-tech">Built with HTML · CSS · JS</div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
